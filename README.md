@@ -1,6 +1,6 @@
 # GoFrameProc
 
-**Version:** v0.8.0
+**Version:** v0.8.1
 
 High-performance library for video frame processing in Go with support for resizing and pixel format conversion.
 
@@ -25,7 +25,7 @@ This package was specifically designed as a complementary addition to the [githu
 ## Installation
 
 ```bash
-go get github.com/shinkar94/goframeproc@v0.8.0
+go get github.com/shinkar94/goframeproc@v0.8.1
 ```
 
 ## Usage

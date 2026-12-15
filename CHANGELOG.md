@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.8.1 (2026-12-15)
+
+### Fixed
+- **pkg/yuv — NV12 buffer overrun in the SSE lane stores**: `yRowSSE`/`uvRowSSE`
+  (amd64 and the windows/386 twin) stored each 4-byte lane with `MOVD Xn,(mem)`,
+  which the Go assembler encodes as a 64-bit `MOVQ` — 8 bytes per lane, its own
+  4 plus 4 bytes of the register's high half over the next lane. Within a frame
+  the next store overwrote the smear (pixel output stayed byte-exact), but the
+  last store of the last UV row wrote past the NV12 buffer: 4 bytes at
+  block-aligned widths, 2 via the scalar tail at widths with a scalar remainder
+  (e.g. 566). The process faulted when `plan.Size()` was a Go heap-page multiple
+  of 8192 B — 2560×1440, 2560×1600, 1280×1024, 2048×1152 (1440p = exactly 675
+  pages). The kernels now store exactly 4 bytes per lane (`MOVL`). Public API
+  unchanged; pixel output identical to the scalar reference. Guarded by
+  plan-level and kernel-level guard-zone regression tests (both 0x00 and 0xFF
+  sentinels — the two kernels spill different content).
+
 ## v0.8.0 (2026-11-27)
 
 ### Added

@@ -29,7 +29,7 @@ yloop:
 	PACKSSLW X0, X1
 	MOVO X1, X0
 	PACKUSWB X0, X1
-	MOVD X1, (DI)
+	MOVL X1, (DI) // uvfix: MOVD stores 8 bytes here and overruns dst by 4; MOVL stores exactly 4
 	ADDL $16, SI
 	ADDL $4, DI
 	DECL CX
@@ -85,7 +85,7 @@ uvloop:
 	MOVO X5, X0
 	PACKUSWB X0, X5           // bytes [u0,u1,0,0, v0,v1,0,0, ...]
 	PSHUFB ·uvShuf(SB), X5    // [u0,v0,u1,v1]
-	MOVD X5, (DI)
+	MOVL X5, (DI) // uvfix: MOVD stores 8 bytes here and overruns dst by 4; MOVL stores exactly 4
 	ADDL $16, SI
 	ADDL $16, DX
 	ADDL $4, DI
